@@ -166,3 +166,119 @@
   margin-top: 32rpx;
   padding: 16rpx 64rpx;
 }
+
+/* ---------- MBTI 16 型图鉴 ---------- */
+.mbti-guide {
+  background: #111A2E;
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+.mbti-guide-head {
+  align-items: center;
+}
+.mbti-guide-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #E8EDF5;
+}
+.mbti-guide-sub {
+  font-size: 22rpx;
+  color: rgba(232, 237, 245, 0.55);
+}
+.mbti-guide-desc {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: rgba(232, 237, 245, 0.72);
+}
+.mbti-group {
+  margin-top: 28rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2rpx solid rgba(255, 255, 255, 0.06);
+}
+.mbti-group-head {
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.mbti-group-badge {
+  font-size: 24rpx;
+  font-weight: 800;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+.mbti-group-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #E8EDF5;
+  flex-shrink: 0;
+}
+.mbti-group-note {
+  font-size: 22rpx;
+  color: rgba(232, 237, 245, 0.55);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mbti-type-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 8rpx 0;
+}
+.mbti-type-code {
+  width: 110rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.mbti-type-info {
+  flex: 1;
+  min-width: 0;
+}
+.mbti-type-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #E8EDF5;
+}
+.mbti-type-tagline {
+  font-size: 22rpx;
+  color: rgba(232, 237, 245, 0.6);
+  margin-top: 4rpx;
+}
+
+/* ---------- IQ 结果说明 ---------- */
+.mbti-cat-row {
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+.mbti-cat-tag {
+  font-size: 22rpx;
+  color: rgba(232, 237, 245, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+}
+.iq-tier-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 8rpx 0;
+}
+.iq-tier-range {
+  width: 150rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+  padding-top: 2rpx;
+}
+.iq-tier-note {
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.06);
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: rgba(232, 237, 245, 0.55);
+}

@@ -24,9 +24,69 @@ const CAT_NAME_EMOJI = {
   '专业测评': '🎭'
 }
 
+// IQ 分数说明：与服务端 buildIqReport 的换算与分档完全一致
+// （正确率线性映射 60~145；正态分布 均值100 标准差15，percentile 估算超越人群比例）
+const IQ_TIERS = [
+  { range: '135 ~ 145', label: '极有天赋', color: '#A78BFA',
+    advice: '推理能力极为出众，远超绝大多数人。可挑战竞赛级题目或研究型课题。' },
+  { range: '120 ~ 134', label: '优秀', color: '#34D399',
+    advice: '逻辑思维非常扎实，学新知识往往更快。复杂问题拆解与多角度思考是优势。' },
+  { range: '110 ~ 119', label: '中上', color: '#60A5FA',
+    advice: '思维能力良好，多数推理问题都能从容应对。练习数列与逻辑题可再上台阶。' },
+  { range: '90 ~ 109', label: '中等', color: '#FBBF24',
+    advice: '推理能力处于正常范围，日常问题处理没有压力。坚持刻意练习会看到提升。' },
+  { range: '60 ~ 89', label: '待提升', color: '#FB923C',
+    advice: '可能发挥不够理想或题目类型不熟。放慢节奏、善用排除法，多练几组再试试。' }
+]
+const IQ_CATS = ['数列推理', '数字运算', '逻辑推理', '语言文字', '空间想象', '图形推理']
+
 function emojiOf(bank) {
   return CAT_EMOJI[bank.type] || CAT_NAME_EMOJI[bank.typeName || bank.type_name] || '📚'
 }
+
+// 16 型人格图鉴：与分析报告页（shared/assessment.ts）同一套事实，按四组分栏展示
+const MBTI_GROUPS = [
+  {
+    key: 'NT', title: '分析家', emoji: '🔬', color: '#A78BFA',
+    note: '理性与策略，擅长洞察系统与规律',
+    types: [
+      { code: 'INTJ', name: '建筑师', tagline: '独立而深邃的战略思考者' },
+      { code: 'INTP', name: '逻辑学家', tagline: '沉迷理解世界底层规律' },
+      { code: 'ENTJ', name: '指挥官', tagline: '天生的领导者与组织者' },
+      { code: 'ENTP', name: '辩论家', tagline: '点子层出不穷的挑战者' }
+    ]
+  },
+  {
+    key: 'NF', title: '外交家', emoji: '💫', color: '#34D399',
+    note: '共情与理想，关注人的感受与意义',
+    types: [
+      { code: 'INFJ', name: '提倡者', tagline: '温和外表下有坚定的信念' },
+      { code: 'INFP', name: '调停者', tagline: '为认同的价值而活的理想家' },
+      { code: 'ENFJ', name: '主人公', tagline: '热衷于看见每个人变好' },
+      { code: 'ENFP', name: '竞选者', tagline: '把生活过成冒险的收藏家' }
+    ]
+  },
+  {
+    key: 'SJ', title: '守护者', emoji: '🛡️', color: '#60A5FA',
+    note: '秩序与责任，让一切井然可靠',
+    types: [
+      { code: 'ISTJ', name: '物流师', tagline: '可靠到可以托付一切' },
+      { code: 'ISFJ', name: '守卫者', tagline: '默默守护身边人的后盾' },
+      { code: 'ESTJ', name: '总经理', tagline: '秩序和效率的代言人' },
+      { code: 'ESFJ', name: '执政官', tagline: '把所有人都照顾妥帖' }
+    ]
+  },
+  {
+    key: 'SP', title: '探险家', emoji: '⚡', color: '#F59E0B',
+    note: '行动与体验，活在当下的实干派',
+    types: [
+      { code: 'ISTP', name: '鉴赏家', tagline: '用双手拆解并征服世界' },
+      { code: 'ISFP', name: '探险家', tagline: '用审美温柔感受当下' },
+      { code: 'ESTP', name: '企业家', tagline: '哪里有机遇哪里就有他' },
+      { code: 'ESFP', name: '表演者', tagline: '自带聚光灯的快乐源泉' }
+    ]
+  }
+]
 
 // '#8B5CF6' → '139,92,246'
 function rgbStr(hex) {
@@ -102,6 +162,11 @@ Page({
         isAssessment: (bank.kind || 'quiz') === 'assessment',
         reportWord: bank.id === 'mbti' ? '人格' : '智商',
         assessCount: (bank.questions || []).length,
+        // MBTI 详情页展示 16 型图鉴说明
+        mbtiGroups: bank.id === 'mbti' ? MBTI_GROUPS : [],
+        // IQ 详情页展示结果说明
+        iqTiers: bank.id === 'iq' ? IQ_TIERS : [],
+        iqCats: bank.id === 'iq' ? IQ_CATS : [],
         questions: this.buildQuestionVMs(bank.questions || [], 0)
       })
       try { wx.setNavigationBarTitle({ title: bank.name || '题库详情' }) } catch (e) { /* 忽略 */ }

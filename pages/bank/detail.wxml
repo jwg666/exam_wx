@@ -60,6 +60,48 @@
         <text class="assess-hint">按直觉作答即可，完成后将生成专属{{reportWord}}测评报告</text>
       </view>
 
+      <!-- MBTI 16 型图鉴 -->
+      <view wx:if="{{mbtiGroups.length}}" class="mbti-guide mt-4">        <view class="row between mbti-guide-head">
+          <text class="mbti-guide-title">🎭 16 型人格图鉴</text>
+          <text class="mbti-guide-sub">结果没有好坏，只是偏好</text>
+        </view>
+        <view class="mbti-guide-desc">四个维度（能量来源 / 信息获取 / 决策方式 / 生活态度）各取其一，组合成 16 种人格类型，按气质分为四组：</view>
+        <view wx:for="{{mbtiGroups}}" wx:key="key" wx:for-item="group" class="mbti-group">
+          <view class="row gap-2 mbti-group-head">
+            <text class="mbti-group-badge" style="background: rgba(255,255,255,0.08); color: {{group.color}};">{{group.key}}</text>
+            <text class="mbti-group-title">{{group.emoji}} {{group.title}}</text>
+            <text class="mbti-group-note">{{group.note}}</text>
+          </view>
+          <view wx:for="{{group.types}}" wx:key="code" wx:for-item="t" class="mbti-type-row">
+            <text class="mbti-type-code" style="color: {{group.color}};">{{t.code}}</text>
+            <view class="col mbti-type-info">
+              <text class="mbti-type-name">{{t.name}}</text>
+              <text class="mbti-type-tagline">{{t.tagline}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- IQ 测试结果说明 -->
+      <view wx:if="{{iqTiers.length}}" class="mbti-guide mt-4">
+        <view class="row between mbti-guide-head">
+          <text class="mbti-guide-title">🧠 测试结果说明</text>
+          <text class="mbti-guide-sub">分数没有上限压力</text>
+        </view>
+        <view class="mbti-guide-desc">完成 90 道推理题后，按正确率换算出 60 ~ 145 的智商分数（人群均值 100）。报告会给出分数档位、超越人群比例估算，以及六个能力维度的强弱分析：</view>
+        <view class="row gap-1 mt-2 mbti-cat-row">
+          <text wx:for="{{iqCats}}" wx:key="*this" class="mbti-cat-tag">{{item}}</text>
+        </view>
+        <view wx:for="{{iqTiers}}" wx:key="range" wx:for-item="t" class="iq-tier-row">
+          <text class="iq-tier-range" style="color: {{t.color}};">{{t.range}}</text>
+          <view class="col mbti-type-info">
+            <text class="mbti-type-name" style="color: {{t.color}};">{{t.label}}</text>
+            <text class="mbti-type-tagline">{{t.advice}}</text>
+          </view>
+        </view>
+        <view class="iq-tier-note">智商测试波动较大，结果反映的是本次发挥；建议休息好后多次测试对照参考。</view>
+      </view>
+
       <!-- 普通题库：三个刷题入口 -->
       <view wx:else class="row gap-2 mt-4">
         <button class="g-btn g-btn-primary action-btn" hover-class="btn-hover" bindtap="startPractice">▶ 继续练习</button>
