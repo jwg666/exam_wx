@@ -2,7 +2,7 @@
   "compileType": "miniprogram",
   "libVersion": "3.0.0",
   "appid": "wx1b620b9bf0b037bd",
-  "projectname": "exam-wx",
+  "projectname": "MBTI-IQ九型人格智商测试",
   "setting": {
     "es6": true,
     "enhance": true,
